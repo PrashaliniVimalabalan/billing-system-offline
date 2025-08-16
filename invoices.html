@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoices - Smart Bills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body id="page-invoices">
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Smart Bills</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="billing.html">Billing</a></li>
+          <li><a href="invoices.html">Invoices</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <section class="content">
+        <div class="bill-preview-container" style="grid-column: 1 / -1;">
+          <h3>Invoice List</h3>
+          <table class="bill-table">
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Total Amount</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="invoices-table-body">
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="idb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

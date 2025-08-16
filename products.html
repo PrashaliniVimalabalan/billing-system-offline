@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Management - Smart Bills</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body id="page-products">
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Smart Bills</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="billing.html">Billing</a></li>
+          <li><a href="invoices.html">Invoices</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <section class="content">
+        <div class="billing-layout">
+          <div class="billing-form-container">
+            <h3>Add New Product</h3>
+            <form id="product-form" class="stacked-form">
+              <div class="form-control">
+                <label for="product-name">Product Name</label>
+                <input type="text" id="product-name" placeholder="Enter product name" required />
+              </div>
+              <div class="form-control">
+                <label for="product-price">Price</label>
+                <input type="number" id="product-price" placeholder="Enter price" required />
+              </div>
+              <div class="form-control">
+                <label for="product-stock">Stock</label>
+                <input type="number" id="product-stock" placeholder="Enter stock" required />
+              </div>
+              <button type="submit" class="btn-primary">Save Product</button>
+            </form>
+          </div>
+          <div class="bill-preview-container">
+            <h3>Product List</h3>
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <!-- Filled by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="idb.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Modal for editing product -->
+  <div id="edit-product-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-button">&times;</span>
+      <h2>Edit Product</h2>
+      <form id="edit-product-form" class="stacked-form">
+        <input type="hidden" id="edit-product-id">
+        <div class="form-control">
+          <label for="edit-product-name">Product Name</label>
+          <input type="text" id="edit-product-name" required>
+        </div>
+        <div class="form-control">
+          <label for="edit-product-price">Price</label>
+          <input type="number" id="edit-product-price" required>
+        </div>
+        <div class="form-control">
+          <label for="edit-product-stock">Stock</label>
+          <input type="number" id="edit-product-stock" required>
+        </div>
+        <button type="submit" class="btn-primary">Update Product</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
